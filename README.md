@@ -1,6 +1,6 @@
 # Mickelson Feed Company
 
-Static website for Mickelson Feed Company, the family feed mill and farm store at 107 S Main St, Fall River, WI 53932, on the Crawfish River. Plain HTML and CSS, with one small script for the phone menu. No build step.
+Static website for Mickelson Feed Company, the family feed mill and farm store at 107 S Main St, Fall River, WI 53932, on the Crawfish River. Plain HTML and CSS, with a small script for the phone menu and another for the filters on What we carry. No build step.
 
 The look is Variant A from the barn-red mill-sign mockup: cream on `#8b1518`, ink `#1a120c`, and the typefaces Cinzel, Alfa Slab One, and Libre Baskerville.
 
@@ -17,12 +17,68 @@ Open [http://127.0.0.1:8080/](http://127.0.0.1:8080/).
 Pages:
 
 - `index.html` — home
-- `products.html` — what we carry
+- `products.html` — what we carry, with animal and feed-type filters (`js/products.js`)
 - `about.html` — our story
 - `contact.html` — visit, phone, email, Facebook, map
 - `404.html` — not-found page
 
 `404.html` is what you open to preview that screen. A local static server does not serve it automatically. GitHub Pages will use it for missing URLs once Pages is turned on.
+
+## What we carry filters
+
+`products.html` lists every item in the HTML. `js/products.js` narrows that list in the browser. Animal type and feed type combine with AND. Each select starts on **All**. **Clear filters** sets both back to All. With JavaScript off, the controls stay hidden and every item stays on the page.
+
+There is no organic filter. Do not add one, and do not set `data-organic`, until the mill confirms which products are organic. The script does not read that attribute.
+
+Animal type:
+
+| Option | `value` |
+| --- | --- |
+| All | *(empty)* |
+| Dairy cattle | `dairy` |
+| Beef cattle | `beef` |
+| Calves | `calves` |
+| Horses | `horse` |
+| Chickens | `chicken` |
+| Goats | `goat` |
+| Sheep | `sheep` |
+| Pigs | `pig` |
+| Llamas | `llama` |
+| Wild birds | `wild-bird` |
+| Dogs | `dog` |
+| Cats | `cat` |
+| Deer | `deer` |
+
+Dairy cattle, beef cattle, and calves are separate because the page already lists those lines separately. Chickens is the poultry named on the page (the product is chicken feed).
+
+Feed type:
+
+| Option | `value` |
+| --- | --- |
+| All | *(empty)* |
+| Complete / custom feed | `feed` |
+| Supplements and minerals | `supplements` |
+| Starters | `starters` |
+| Pet food | `pet-food` |
+| Seed | `seed` |
+| Salts | `salts` |
+| Fertilizer and farm supplies | `farm-supplies` |
+
+### Add a product later
+
+Add an item in the matching section. Keep the words already confirmed for the mill. Do not add a brand, a price, or a product that is still only in a `TODO(owner)` comment.
+
+```html
+<li data-product data-animals="dairy" data-types="supplements">Custom dairy supplements</li>
+```
+
+- `data-animals` — one or more animal `value`s, separated by spaces. Omit it when the item is not for one animal. Salts, fertilizer, and other farm supplies have no animal.
+- `data-types` — one or more feed-type `value`s, separated by spaces.
+- A shared line stays one item. "Goat, sheep, pig, and llama feed" is tagged `goat sheep pig llama`, not split into four products.
+- A new animal or feed type needs a new `<option value="...">` in that select, using the same token on the items. Do not invent an option the page does not already carry.
+- `data-organic="true"` is reserved for later. Leave it off until the mill confirms it, and add a filter for it only then.
+
+If nothing matches, the page tells the visitor to call the mill at (920) 484-3414. There is still no online order form.
 
 ## Hosting
 

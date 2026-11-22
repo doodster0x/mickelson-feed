@@ -705,6 +705,95 @@ a[href^="mailto:"] {
   transform: rotate(45deg);
 }
 
+/* Product filters. Hidden until js/products.js runs, so the full list shows with no script. */
+.filters {
+  margin: 8px 0 0;
+}
+
+.filters-row {
+  display: grid;
+  gap: 14px;
+}
+
+.filter-field label {
+  display: block;
+  margin: 0 0 6px;
+  font-family: "Cinzel", Palatino, "Palatino Linotype", serif;
+  font-size: 0.75rem;
+  font-weight: 650;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--red-dark);
+}
+
+.filter-field select {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  padding: 8px 12px;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Libre Baskerville", Georgia, "Times New Roman", serif;
+  font-size: 1rem;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.filter-clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin-top: 14px;
+  padding: 8px 14px;
+  border: 1px solid var(--red);
+  border-radius: 0;
+  background: transparent;
+  color: var(--red-dark);
+  font-family: "Cinzel", Palatino, "Palatino Linotype", serif;
+  font-size: 0.75rem;
+  font-weight: 650;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.filter-clear:hover {
+  background: var(--red);
+  color: var(--cream);
+}
+
+.filter-status {
+  margin: 16px 0 20px;
+}
+
+.filter-count {
+  margin: 0;
+  font-family: "Cinzel", Palatino, "Palatino Linotype", serif;
+  font-size: 0.75rem;
+  font-weight: 650;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--red-dark);
+}
+
+.filter-empty {
+  margin: 12px 0 0;
+  padding: 14px 16px;
+  border: 1px dashed var(--red-dark);
+  background: var(--cream-dark);
+  color: var(--ink);
+}
+
+#product-catalog > section.is-first-shown {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
 .pull {
   margin: 8px 0 0;
   text-align: center;
@@ -973,6 +1062,11 @@ address {
     padding: 52px 40px 40px;
   }
 
+  .filters-row {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 20px;
+  }
+
   .page {
     padding: 12px 40px 64px;
   }
@@ -1053,7 +1147,10 @@ address {
   .hours,
   .banner-tag,
   .nav-toggle,
-  .map-frame {
+  .map-frame,
+  .filter-field select,
+  .filter-clear,
+  .filter-empty {
     border: 1px solid CanvasText;
   }
 
