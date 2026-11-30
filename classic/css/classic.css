@@ -1,6 +1,7 @@
 /* Classic option for Mickelson Feed Company.
    Original letterhead, tab row, and catalog. Serif headings, plain body
-   text, paper ground, pine tabs, brass rules. No full-screen hero. */
+   text, paper ground, and the mill's barn red (#8b1518) for the tab bar
+   and other accents. No full-screen hero. */
 
 @font-face {
   font-family: "Libre Baskerville";
@@ -23,9 +24,7 @@
   --sheet: #fffcf6;
   --ink: #241c14;
   --muted: #5c5348;
-  --pine: #1c3a32;
-  --pine-ink: #143028;
-  --brass: #8d7040;
+  --red: #8b1518;
   --line: #d2c7b4;
   --serif: "Libre Baskerville", Georgia, "Times New Roman", serif;
   --sans: "Segoe UI", Candara, "Helvetica Neue", Arial, sans-serif;
@@ -82,7 +81,7 @@ p:last-child {
 }
 
 a {
-  color: var(--pine-ink);
+  color: var(--red);
   text-underline-offset: 0.15em;
 }
 
@@ -91,7 +90,7 @@ a:hover {
 }
 
 :focus-visible {
-  outline: 3px solid var(--brass);
+  outline: 3px solid var(--red);
   outline-offset: 2px;
 }
 
@@ -104,7 +103,7 @@ a:hover {
   background: var(--sheet);
   color: var(--ink);
   padding: 0.5rem 0.75rem;
-  border: 1px solid var(--pine);
+  border: 1px solid var(--red);
 }
 
 .skip:focus {
@@ -163,7 +162,7 @@ a:hover {
 }
 
 .tabbar {
-  background: var(--pine);
+  background: var(--red);
 }
 
 .tabs {
@@ -201,14 +200,14 @@ a:hover {
 
 .tabs a[aria-current="page"] {
   background: var(--paper);
-  color: var(--pine);
-  border-bottom-color: var(--brass);
+  color: var(--red);
+  border-bottom-color: var(--red);
   font-weight: 650;
 }
 
 .tabs a[aria-current="page"]:hover {
   background: var(--paper);
-  color: var(--pine);
+  color: var(--red);
   text-decoration: none;
 }
 
@@ -220,7 +219,7 @@ a:hover {
 }
 
 .hero {
-  background: #d5e1d6 url("../images/hero-band.svg") center / cover no-repeat;
+  background: #e7d9c8 url("../images/hero-band.svg") center / cover no-repeat;
   padding: 1rem 0 1.05rem;
 }
 
@@ -236,7 +235,7 @@ a:hover {
   font-size: 0.78rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--pine);
+  color: var(--red);
 }
 
 .hero h1,
@@ -412,13 +411,13 @@ select {
 .filter-clear {
   padding: 0.4rem 0.9rem;
   background: var(--paper);
-  color: var(--pine);
-  border: 1px solid var(--pine);
+  color: var(--red);
+  border: 1px solid var(--red);
   cursor: pointer;
 }
 
 .filter-clear:hover {
-  background: var(--pine);
+  background: var(--red);
   color: #f6f1e6;
 }
 
@@ -475,7 +474,7 @@ select {
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
-  background: #e5eee6;
+  background: #f0e6da;
   border-bottom: 1px solid var(--line);
 }
 
@@ -517,7 +516,7 @@ select {
 
 .site-footer {
   margin-top: auto;
-  border-top: 3px solid var(--pine);
+  border-top: 3px solid var(--red);
   background: #e8e2d6;
   padding: 1.1rem 0 1.5rem;
   font-size: 0.95rem;
@@ -545,7 +544,7 @@ select {
 .footer-nav a[aria-current="page"] {
   font-weight: 650;
   text-decoration: none;
-  border-bottom: 2px solid var(--brass);
+  border-bottom: 2px solid var(--red);
 }
 
 @media (max-width: 800px) {
