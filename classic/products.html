@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What we carry | Mickelson Feed Company</title>
+  <meta name="description" content="Placeholder feed items for Mickelson Feed Company. Each card has a brand, a feed type, a picture, and a price.">
+  <meta name="theme-color" content="#8b1518">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../fonts/LibreBaskerville.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="css/classic.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="letterhead">
+      <div class="letterhead-inner">
+        <a class="wordmark" href="index.html">Mickelson Feed Company</a>
+        <p class="since">Fall River, Wisconsin · Since 1968</p>
+      </div>
+    </div>
+    <nav class="tabbar" aria-label="Primary">
+      <ul class="tabs">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html" aria-current="page">What we carry</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="page-intro">
+      <div class="wrap">
+        <h1>What we carry</h1>
+        <p class="lede">Placeholder cards. A real item later needs a brand, a feed type, a picture, and a price. Every price on this page says Price TBD.</p>
+      </div>
+    </div>
+
+    <div class="page">
+      <div class="wrap">
+        <div class="filters" role="group" aria-label="Filter items">
+          <div class="filters-row">
+            <div class="filter-field">
+              <label for="filter-animal">Animal type</label>
+              <select id="filter-animal" autocomplete="off">
+                <option value="">All</option>
+                <option value="dairy">Dairy cattle</option>
+                <option value="beef">Beef cattle</option>
+                <option value="calves">Calves</option>
+                <option value="horse">Horses</option>
+                <option value="chicken">Chickens</option>
+                <option value="goat">Goats</option>
+                <option value="sheep">Sheep</option>
+                <option value="pig">Pigs</option>
+                <option value="llama">Llamas</option>
+                <option value="wild-bird">Wild birds</option>
+                <option value="dog">Dogs</option>
+                <option value="cat">Cats</option>
+                <option value="deer">Deer</option>
+              </select>
+            </div>
+            <div class="filter-field">
+              <label for="filter-type">Feed type</label>
+              <select id="filter-type" autocomplete="off">
+                <option value="">All</option>
+                <option value="feed">Complete / custom feed</option>
+                <option value="supplements">Supplements and minerals</option>
+                <option value="starters">Starters</option>
+                <option value="pet-food">Pet food</option>
+                <option value="seed">Seed</option>
+                <option value="salts">Salts</option>
+                <option value="farm-supplies">Fertilizer and farm supplies</option>
+              </select>
+            </div>
+            <button type="button" class="filter-clear" id="filter-clear">Clear filters</button>
+          </div>
+        </div>
+
+        <p id="filter-count" class="filter-count" aria-live="polite"></p>
+        <p id="filter-empty" class="filter-empty" hidden>No items match those filters.</p>
+        <div id="catalog"></div>
+        <noscript>
+          <p>The item list is in data/products.js and needs JavaScript to display.</p>
+        </noscript>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="footer-name">Mickelson Feed Company</p>
+      <p>Fall River, Wisconsin</p>
+      <p>Location, phone, and hours are placeholders. Nothing is listed here yet.</p>
+      <nav class="footer-nav" aria-label="Footer">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="products.html" aria-current="page">What we carry</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+  <script src="data/products.js"></script>
+  <script src="js/products.js"></script>
+</body>
+</html>
