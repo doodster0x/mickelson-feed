@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img">
+  <rect width="640" height="480" fill="#e7efe8"/>
+  <path d="M180 86 h280 l28 36 v250 H152 V122 Z" fill="#f7f3ea" stroke="#1c3a32" stroke-width="6"/>
+  <path d="M180 86 l28 36 h224 l28-36" fill="none" stroke="#1c3a32" stroke-width="6"/>
+  <rect x="214" y="168" width="212" height="132" fill="#f3efe6" stroke="#1c3a32" stroke-width="4"/>
+  <path d="M236 214 H404 M236 246 H404" stroke="#8d7040" stroke-width="4"/>
+  <text x="320" y="400" text-anchor="middle" font-family="Georgia, serif" font-size="28" fill="#1c3a32">PLACEHOLDER</text>
+</svg>

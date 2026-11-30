@@ -24,6 +24,24 @@ Pages:
 
 `404.html` is what you open to preview that screen. A local static server does not serve it automatically. GitHub Pages will use it for missing URLs once Pages is turned on.
 
+## Classic option
+
+A second design lives in [`classic/`](classic/index.html). Variant A at the repository root is unchanged. With the server above still running:
+
+- [http://127.0.0.1:8080/](http://127.0.0.1:8080/) — Variant A
+- [http://127.0.0.1:8080/classic/](http://127.0.0.1:8080/classic/) — classic option
+
+Classic pages, with a tab row across the top (Home, What we carry, About, Contact):
+
+- `classic/index.html` — a short background band, then a brief What we carry
+- `classic/products.html` — item cards with brand, feed type, picture, and price, plus animal-type and feed-type filters
+- `classic/about.html` — a short story
+- `classic/contact.html` — placeholders only
+
+The classic contact page does not list a street address, a phone number, or store hours. Do not add a personal address, an invented phone number, or a weekly schedule there.
+
+Cards are filled from [`classic/data/products.js`](classic/data/products.js). Replace a placeholder object, or add one, when a real item is ready. Keep `price` as `"Price TBD"` until the mill sets it. Do not invent a realistic price. Pictures stay local files under `classic/images/`. There is no organic field and no organic filter.
+
 ## What we carry filters
 
 `products.html` lists every item in the HTML. `js/products.js` narrows that list in the browser. Animal type and feed type combine with AND. Each select starts on **All**. **Clear filters** sets both back to All. With JavaScript off, the controls stay hidden and every item stays on the page.

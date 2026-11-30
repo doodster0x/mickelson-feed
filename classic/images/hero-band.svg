@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 240" role="img" aria-label="">
+  <rect width="1440" height="240" fill="#d7e3d8"/>
+  <rect y="118" width="1440" height="122" fill="#c5d4c4"/>
+  <rect y="176" width="1440" height="64" fill="#b7c6b0"/>
+  <g fill="#2a463c">
+    <path d="M18 176 L52 118 L86 176 Z"/>
+    <path d="M64 176 L104 108 L144 176 Z"/>
+    <path d="M128 176 L164 124 L200 176 Z"/>
+    <path d="M1320 176 L1356 120 L1392 176 Z"/>
+  </g>
+  <g fill="#1c3a32">
+    <path d="M40 176 L78 112 L116 176 Z"/>
+    <path d="M1348 176 L1378 128 L1408 176 Z"/>
+  </g>
+  <path d="M980 176 V116 h78 v60 h24 V100 l52-30 52 30 v76 h40 V128 h58 v48 Z" fill="#3e3428"/>
+  <path d="M1082 70 l74 38 H1008 Z" fill="#1c3a32"/>
+  <rect x="1046" y="132" width="24" height="30" fill="#f3efe6"/>
+  <path d="M0 176 H1440" stroke="#8d7040" stroke-width="3"/>
+  <path d="M0 214 H1440" stroke="#8d7040" stroke-width="1" opacity="0.7"/>
+</svg>
