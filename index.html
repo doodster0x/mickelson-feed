@@ -5,7 +5,7 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mickelson Feed Company</title>
-  <meta name="description" content="Mickelson Feed Company is a family feed mill and farm store in Fall River, Wisconsin. Livestock feed, poultry feed, pet food, and farm supplies.">
+  <meta name="description" content="Mickelson Feed Company is a family feed mill and farm store in Fall River, Wisconsin. Feed for poultry, cattle, goats and horses, plus pet food and farm supplies.">
   <meta name="theme-color" content="#8b1518">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/LibreBaskerville.ttf" as="font" type="font/ttf" crossorigin>
@@ -44,29 +44,56 @@
     <section class="carry" aria-labelledby="carry-title">
       <div class="wrap">
         <h2 id="carry-title">What we carry</h2>
-        <p class="lede">Custom dairy and beef feeds, poultry feed, pet food, and farm supplies from the mill in Fall River.</p>
-        <ul class="categories">
-          <li>
-            <h3>Livestock feed</h3>
-            <p>Custom dairy and beef feeds, calf starters, horse feed, and feed for goats, sheep, pigs, and llamas.</p>
-            <p><a href="products.html?animal=livestock">See livestock items</a></p>
-          </li>
-          <li>
-            <h3>Poultry</h3>
-            <p>Chicken feed and wild bird feed.</p>
-            <p><a href="products.html?animal=poultry">See poultry items</a></p>
-          </li>
-          <li>
-            <h3>Pet food</h3>
-            <p>Dog and cat food, including Fromm Family.</p>
-            <p><a href="products.html?animal=pet">See pet items</a></p>
-          </li>
-          <li>
-            <h3>Supplies</h3>
-            <p>Deer feed and minerals, food-plot seed, salts, and fertilizer.</p>
-            <p><a href="products.html">See the full list</a></p>
-          </li>
-        </ul>
+        <div class="filters" role="group" aria-label="Filter items">
+          <div class="filters-row">
+            <div class="filter-field">
+              <label for="filter-animal">Animal type</label>
+              <select id="filter-animal" autocomplete="off">
+                <option value="">All</option>
+                <optgroup label="Category">
+                  <option value="livestock">Livestock</option>
+                  <option value="poultry">Poultry</option>
+                  <option value="pet">Pet food</option>
+                </optgroup>
+                <optgroup label="Animal">
+                  <option value="dairy">Dairy cattle</option>
+                  <option value="beef">Beef cattle</option>
+                  <option value="calves">Calves</option>
+                  <option value="horse">Horses</option>
+                  <option value="chicken">Chickens</option>
+                  <option value="goat">Goats</option>
+                  <option value="sheep">Sheep</option>
+                  <option value="pig">Pigs</option>
+                  <option value="llama">Llamas</option>
+                  <option value="wild-bird">Wild birds</option>
+                  <option value="dog">Dogs</option>
+                  <option value="cat">Cats</option>
+                  <option value="deer">Deer</option>
+                </optgroup>
+              </select>
+            </div>
+            <div class="filter-field">
+              <label for="filter-type">Feed type</label>
+              <select id="filter-type" autocomplete="off">
+                <option value="">All</option>
+                <option value="feed">Complete / custom feed</option>
+                <option value="supplements">Supplements and minerals</option>
+                <option value="starters">Starters</option>
+                <option value="pet-food">Pet food</option>
+              </select>
+            </div>
+            <button type="button" class="filter-clear" id="filter-clear">Clear</button>
+          </div>
+        </div>
+
+        <div id="filter-status" class="filter-status" aria-live="polite" aria-atomic="true">
+          <p id="filter-count" class="filter-count"></p>
+          <p id="filter-empty" class="filter-empty" hidden>No items match.</p>
+        </div>
+        <div id="catalog" class="grid"></div>
+        <noscript>
+          <p>The item list is in data/products.js and needs JavaScript to display.</p>
+        </noscript>
       </div>
     </section>
   </main>
@@ -88,5 +115,7 @@
       </nav>
     </div>
   </footer>
+  <script src="data/products.js"></script>
+  <script src="js/products.js"></script>
 </body>
 </html>

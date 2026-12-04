@@ -1,47 +1,21 @@
 /* Renders data/products.js into one list.
-   Search, animal type, and feed type combine with AND.
-   An empty select means All.
+   Animal type and feed type combine with AND. An empty select means All.
    Category values livestock, poultry, and pet match the product group.
    Other animal values match the animal tags.
    Items with no animals stay visible only when Animal type is All.
    This script does not read an organic flag. There is no organic filter. */
 (function () {
   var products = window.MICKELSON_PRODUCTS;
-  var form = document.getElementById("product-filters");
   var catalog = document.getElementById("catalog");
-  var searchInput = document.getElementById("filter-search");
   var animalSelect = document.getElementById("filter-animal");
   var typeSelect = document.getElementById("filter-type");
   var clearButton = document.getElementById("filter-clear");
   var countEl = document.getElementById("filter-count");
   var emptyEl = document.getElementById("filter-empty");
 
-  if (!products || !catalog || !searchInput || !animalSelect || !typeSelect || !clearButton || !countEl || !emptyEl) {
+  if (!products || !catalog || !animalSelect || !typeSelect || !clearButton || !countEl || !emptyEl) {
     return;
   }
-
-  var animalLabels = {
-    dairy: "dairy cattle",
-    beef: "beef cattle",
-    calves: "calves calf",
-    horse: "horses horse",
-    chicken: "chickens chicken",
-    goat: "goats goat",
-    sheep: "sheep",
-    pig: "pigs pig",
-    llama: "llamas llama",
-    "wild-bird": "wild birds bird",
-    dog: "dogs dog",
-    cat: "cats cat",
-    deer: "deer"
-  };
-
-  var groupLabels = {
-    livestock: "livestock",
-    poultry: "poultry",
-    pet: "pet pets",
-    supplies: "supplies"
-  };
 
   var groupValues = {
     livestock: true,
@@ -57,22 +31,6 @@
     return src;
   }
 
-  function searchText(item) {
-    var parts = [
-      item.name || "",
-      item.brand || "",
-      item.feedType || "",
-      item.type || "",
-      groupLabels[item.group] || item.group || ""
-    ];
-    var animals = item.animals || [];
-    for (var i = 0; i < animals.length; i++) {
-      parts.push(animals[i]);
-      if (animalLabels[animals[i]]) parts.push(animalLabels[animals[i]]);
-    }
-    return parts.join(" ").toLowerCase();
-  }
-
   function card(item) {
     var article = document.createElement("article");
     article.className = "card";
@@ -80,7 +38,6 @@
     article.setAttribute("data-animals", (item.animals || []).join(" "));
     article.setAttribute("data-types", item.type || "");
     article.setAttribute("data-group", item.group || "");
-    article.setAttribute("data-search", searchText(item));
 
     var img = document.createElement("img");
     img.src = localSrc(item.image);
@@ -148,23 +105,6 @@
     return tokens(item, "data-animals").indexOf(animal) !== -1;
   }
 
-  function matchesQuery(item, query) {
-    if (!query) return true;
-    var haystack = item.getAttribute("data-search") || "";
-    var words = query.toLowerCase().split(/\s+/);
-    for (var i = 0; i < words.length; i++) {
-      if (words[i] && haystack.indexOf(words[i]) === -1) return false;
-    }
-    return true;
-  }
-
-  function matches(item, query, animal, type) {
-    if (!matchesAnimal(item, animal)) return false;
-    if (type && tokens(item, "data-types").indexOf(type) === -1) return false;
-    if (!matchesQuery(item, query)) return false;
-    return true;
-  }
-
   function optionExists(select, value) {
     if (!value) return false;
     for (var i = 0; i < select.options.length; i++) {
@@ -173,10 +113,14 @@
     return false;
   }
 
-  function syncUrl(query, animal, type) {
+  function matchesType(item, type) {
+    if (!type) return true;
+    return tokens(item, "data-types").indexOf(type) !== -1;
+  }
+
+  function syncUrl(animal, type) {
     if (!window.history || !window.history.replaceState) return;
     var params = new URLSearchParams();
-    if (query) params.set("q", query);
     if (animal) params.set("animal", animal);
     if (type) params.set("type", type);
     var qs = params.toString();
@@ -186,13 +130,12 @@
   }
 
   function apply() {
-    var query = searchInput.value.trim();
     var animal = animalSelect.value;
     var type = typeSelect.value;
     var shown = 0;
 
     for (var i = 0; i < items.length; i++) {
-      var on = matches(items[i], query, animal, type);
+      var on = matchesAnimal(items[i], animal) && matchesType(items[i], type);
       items[i].hidden = !on;
       if (on) shown += 1;
     }
@@ -200,35 +143,24 @@
     var nextCount = "Showing " + shown + " of " + total;
     if (countEl.textContent !== nextCount) countEl.textContent = nextCount;
     emptyEl.hidden = shown !== 0;
-    syncUrl(query, animal, type);
+    syncUrl(animal, type);
   }
 
-  searchInput.addEventListener("input", apply);
   animalSelect.addEventListener("change", apply);
   typeSelect.addEventListener("change", apply);
 
   clearButton.addEventListener("click", function () {
-    if (searchInput.value === "" && animalSelect.value === "" && typeSelect.value === "") return;
-    searchInput.value = "";
+    if (animalSelect.value === "" && typeSelect.value === "") return;
     animalSelect.value = "";
     typeSelect.value = "";
     apply();
   });
 
-  if (form) {
-    form.addEventListener("submit", function (event) {
-      event.preventDefault();
-      apply();
-    });
-  }
-
   var params = new URLSearchParams(window.location.search);
   var animalParam = params.get("animal");
   var typeParam = params.get("type");
-  var queryParam = params.get("q");
   if (optionExists(animalSelect, animalParam)) animalSelect.value = animalParam;
   if (optionExists(typeSelect, typeParam)) typeSelect.value = typeParam;
-  if (queryParam) searchInput.value = queryParam;
 
   apply();
 })();

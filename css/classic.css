@@ -277,46 +277,6 @@ a:hover {
   margin-bottom: 1rem;
 }
 
-.categories {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  border-top: 1px solid var(--line);
-  border-left: 1px solid var(--line);
-  background: var(--sheet);
-}
-
-.categories li {
-  display: flex;
-  flex-direction: column;
-  margin: 0;
-  padding: 0.9rem 0.95rem 1rem;
-  border-right: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-}
-
-.categories li p:last-child {
-  margin-top: auto;
-  padding-top: 0.65rem;
-}
-
-.categories h3 {
-  margin: 0 0 0.4rem;
-  font-family: var(--serif);
-  font-size: 1.12rem;
-  font-weight: 400;
-}
-
-.categories p {
-  font-size: 0.98rem;
-}
-
-.categories a {
-  font-weight: 650;
-}
-
 .page-intro {
   padding: 1.25rem 0 0.35rem;
 }
@@ -422,12 +382,8 @@ address {
 }
 
 .filter-field {
-  flex: 1 1 12rem;
+  flex: 0 1 18rem;
   min-width: min(100%, 12rem);
-}
-
-.filter-search {
-  flex: 1 1 16rem;
 }
 
 .filter-field label {
@@ -436,16 +392,7 @@ address {
   font-size: 0.92rem;
 }
 
-.filter-hint {
-  display: block;
-  margin-top: 0.12rem;
-  color: var(--muted);
-  font-size: 0.82rem;
-  font-weight: 400;
-}
-
 select,
-.filter-search input,
 .filter-clear {
   font: inherit;
   color: var(--ink);
@@ -453,20 +400,13 @@ select,
   border-radius: 0;
 }
 
-select,
-.filter-search input {
+select {
   display: block;
   width: 100%;
   max-width: 18rem;
   padding: 0.35rem 0.5rem;
   background: #fff;
   border: 1px solid #7d7468;
-}
-
-.filter-search input {
-  max-width: 22rem;
-  -webkit-appearance: none;
-  appearance: none;
 }
 
 .filter-clear {
@@ -623,28 +563,21 @@ select,
 }
 
 @media (max-width: 800px) {
-  .categories {
-    grid-template-columns: 1fr 1fr;
-  }
-
   .grid {
     grid-template-columns: 1fr 1fr;
   }
 }
 
 @media (max-width: 560px) {
-  .categories,
   .grid {
     grid-template-columns: 1fr;
   }
 
-  .filter-field,
-  .filter-search {
+  .filter-field {
     flex-basis: 100%;
   }
 
   select,
-  .filter-search input,
   .filter-clear {
     max-width: none;
     width: 100%;
