@@ -1,8 +1,8 @@
 # Mickelson Feed Company
 
-Static website for Mickelson Feed Company, the family feed mill and farm store at 107 S Main St, Fall River, WI 53932, on the Crawfish River. Plain HTML and CSS, with a small script for the phone menu and another for the filters on What we carry. No build step.
+Static website for Mickelson Feed Company, the family feed mill and farm store in Fall River, Wisconsin. Plain HTML and CSS, with a script that draws and filters the sample catalog. No build step. The root contact page keeps location, phone, email, and hours as placeholders.
 
-The look is Variant A from the barn-red mill-sign mockup: cream on `#8b1518`, ink `#1a120c`, and the typefaces Cinzel, Alfa Slab One, and Libre Baskerville.
+The site at the repository root is the classic letterhead: a tab row (Home, What we carry, About, Contact), paper ground, and barn red `#8b1518`. Libre Baskerville is the heading face. The earlier barn-sign design (Variant A) is archived in [`variant-a/`](variant-a/index.html) and is not the public home page.
 
 ## Preview locally
 
@@ -19,32 +19,39 @@ Pages:
 - `index.html` — home
 - `products.html` — what we carry, with animal and feed-type filters (`js/products.js`)
 - `about.html` — our story
-- `contact.html` — visit, phone, email, Facebook, map
+- `contact.html` — placeholders only (no street address, phone, or hours)
 - `404.html` — not-found page
 
 `404.html` is what you open to preview that screen. A local static server does not serve it automatically. GitHub Pages will use it for missing URLs once Pages is turned on.
 
-## Classic option
+## Pages
 
-A second design lives in [`classic/`](classic/index.html). Variant A at the repository root is unchanged. With the server above still running:
+Root site, with a tab row across the top (Home, What we carry, About, Contact):
 
-- [http://127.0.0.1:8080/](http://127.0.0.1:8080/) — Variant A
-- [http://127.0.0.1:8080/classic/](http://127.0.0.1:8080/classic/) — classic option
+- `index.html` — a short background band, then a brief What we carry
+- `products.html` — sample item cards with brand, feed type, bag size, picture, and a sample retail price, plus animal-type and feed-type filters
+- `about.html` — a short story
+- `contact.html` — placeholders only
+- `404.html` — not-found page
 
-Classic pages, with a tab row across the top (Home, What we carry, About, Contact):
+The contact page does not list a street address, a phone number, or store hours. Do not add a personal address, an invented phone number, or a weekly schedule there.
 
-- `classic/index.html` — a short background band, then a brief What we carry
-- `classic/products.html` — item cards with brand, feed type, picture, and price, plus animal-type and feed-type filters
-- `classic/about.html` — a short story
-- `classic/contact.html` — placeholders only
+Cards are filled from [`data/products.js`](data/products.js). Pictures are local files under `assets/products/`. Prices on the page are samples copied from retailer or manufacturer pages. Each source URL is in [`SOURCES.md`](SOURCES.md). Do not invent a product, a price, or a picture. There is no organic field and no organic filter.
 
-The classic contact page does not list a street address, a phone number, or store hours. Do not add a personal address, an invented phone number, or a weekly schedule there.
+The products page says: “Sample products and prices for preview only. Call the store for current availability and pricing.”
 
-Cards are filled from [`classic/data/products.js`](classic/data/products.js). Replace a placeholder object, or add one, when a real item is ready. Keep `price` as `"Price TBD"` until the mill sets it. Do not invent a realistic price. Pictures stay local files under `classic/images/`. There is no organic field and no organic filter.
+## Archived Variant A
+
+The earlier root design is in [`variant-a/`](variant-a/index.html). With the server above still running:
+
+- [http://127.0.0.1:8080/](http://127.0.0.1:8080/) — the site
+- [http://127.0.0.1:8080/variant-a/](http://127.0.0.1:8080/variant-a/) — archived Variant A
+
+Variant A still has its own pages, styles, and the earlier contact block. It is not linked from the root site.
 
 ## What we carry filters
 
-`products.html` lists every item in the HTML. `js/products.js` narrows that list in the browser. Animal type and feed type combine with AND. Each select starts on **All**. **Clear filters** sets both back to All. With JavaScript off, the controls stay hidden and every item stays on the page.
+`products.html` builds the cards from `data/products.js`. `js/products.js` narrows that list in the browser. Animal type and feed type combine with AND. Each select starts on **All**. **Clear filters** sets both back to All. An item with no animals stays visible only when Animal type is All. With JavaScript off, the cards do not render. The archived Variant A list is separate: its items are in the HTML, and `variant-a/js/products.js` filters those.
 
 There is no organic filter. Do not add one, and do not set `data-organic`, until the mill confirms which products are organic. The script does not read that attribute.
 
@@ -84,7 +91,9 @@ Feed type:
 
 ### Add a product later
 
-Add an item in the matching section. Keep the words already confirmed for the mill. Do not add a brand, a price, or a product that is still only in a `TODO(owner)` comment.
+On the root site, add an object in `data/products.js`. Keep `image` as a local file, and add the price and picture sources to `SOURCES.md`. Do not invent a product, a price, or a picture.
+
+The archived Variant A list is still HTML. Add an item there in the matching section only if that archive is being edited. Keep the words already confirmed for the mill. Do not add a brand, a price, or a product that is still only in a `TODO(owner)` comment.
 
 ```html
 <li data-product data-animals="dairy" data-types="supplements">Custom dairy supplements</li>
@@ -96,13 +105,15 @@ Add an item in the matching section. Keep the words already confirmed for the mi
 - A new animal or feed type needs a new `<option value="...">` in that select, using the same token on the items. Do not invent an option the page does not already carry.
 - `data-organic="true"` is reserved for later. Leave it off until the mill confirms it, and add a filter for it only then.
 
-If nothing matches, the page tells the visitor to call the mill at (920) 484-3414. There is still no online order form.
+If nothing matches, the root page says “No items match those filters.” There is still no online order form. The archived Variant A page still points an empty filter result at the mill phone.
 
 ## Hosting
 
-Hosting is planned as **GitHub Pages from the `main` branch**. Pages is **not** enabled. This repository does not add a CNAME, change the domain, or turn Pages on.
+A GitHub Actions workflow (`.github/workflows/pages.yml`) deploys the repository root on every push to `main`, using `actions/configure-pages`, `actions/upload-pages-artifact`, and `actions/deploy-pages`. The workflow does not run until that push lands on `main`. This branch does not change repository visibility.
 
-`.nojekyll` is included so a future Pages site serves these files as they are, instead of running them through Jekyll.
+`.nojekyll` is at the repository root so Pages serves these files as they are, instead of running them through Jekyll.
+
+`robots.txt` disallows all crawlers. Every HTML page, including the archived Variant A pages, has `<meta name="robots" content="noindex, nofollow">`. This is a preview for the owner.
 
 `mickelsonfeed.com` already exists and was still a parked GoDaddy page when this copy was written (November 2026). Do not point that domain here until someone changes DNS on purpose.
 
@@ -149,7 +160,6 @@ Anything that still needs a yes or no is an HTML comment starting with `TODO(own
 
 These are not copy questions. They are steps this pull request deliberately does not take.
 
-- Turn on GitHub Pages from `main` only when Griffin says to.
-- Do not change repository visibility, Pages settings, or DNS in this branch.
+- The Pages workflow deploys only after a push to `main`. Do not change repository visibility or DNS from this branch.
 - Set an absolute Open Graph image URL and canonical links once the host is known.
 - If the site is served from a project subpath, check `404.html`. Its links are relative, so they resolve for a missing URL like `/missing` and not for a deeper path like `/a/b`.

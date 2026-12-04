@@ -4,7 +4,7 @@
 
 @font-face {
   font-family: "Cinzel";
-  src: url("../fonts/Cinzel.ttf") format("truetype");
+  src: url("../../fonts/Cinzel.ttf") format("truetype");
   font-weight: 400 900;
   font-style: normal;
   font-display: swap;
@@ -12,7 +12,7 @@
 
 @font-face {
   font-family: "Alfa Slab One";
-  src: url("../fonts/AlfaSlabOne.ttf") format("truetype");
+  src: url("../../fonts/AlfaSlabOne.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -20,7 +20,7 @@
 
 @font-face {
   font-family: "Libre Baskerville";
-  src: url("../fonts/LibreBaskerville.ttf") format("truetype");
+  src: url("../../fonts/LibreBaskerville.ttf") format("truetype");
   font-weight: 400 700;
   font-style: normal;
   font-display: swap;
@@ -28,7 +28,7 @@
 
 @font-face {
   font-family: "Libre Baskerville";
-  src: url("../fonts/LibreBaskerville-Italic.ttf") format("truetype");
+  src: url("../../fonts/LibreBaskerville-Italic.ttf") format("truetype");
   font-weight: 400 700;
   font-style: italic;
   font-display: swap;
