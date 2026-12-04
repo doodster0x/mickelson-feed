@@ -1,5 +1,5 @@
 /* Renders data/products.js into one list.
-   Animal type filters that list. An empty select means All.
+   Animal type and feed type combine with AND. An empty select means All.
    Category values livestock, poultry, and pet match the product group.
    Other animal values match the animal tags.
    Items with no animals stay visible only when Animal type is All.
@@ -8,11 +8,12 @@
   var products = window.MICKELSON_PRODUCTS;
   var catalog = document.getElementById("catalog");
   var animalSelect = document.getElementById("filter-animal");
+  var typeSelect = document.getElementById("filter-type");
   var clearButton = document.getElementById("filter-clear");
   var countEl = document.getElementById("filter-count");
   var emptyEl = document.getElementById("filter-empty");
 
-  if (!products || !catalog || !animalSelect || !clearButton || !countEl || !emptyEl) {
+  if (!products || !catalog || !animalSelect || !typeSelect || !clearButton || !countEl || !emptyEl) {
     return;
   }
 
@@ -35,6 +36,7 @@
     article.className = "card";
     article.setAttribute("data-product", "");
     article.setAttribute("data-animals", (item.animals || []).join(" "));
+    article.setAttribute("data-types", item.type || "");
     article.setAttribute("data-group", item.group || "");
 
     var img = document.createElement("img");
@@ -111,10 +113,16 @@
     return false;
   }
 
-  function syncUrl(animal) {
+  function matchesType(item, type) {
+    if (!type) return true;
+    return tokens(item, "data-types").indexOf(type) !== -1;
+  }
+
+  function syncUrl(animal, type) {
     if (!window.history || !window.history.replaceState) return;
     var params = new URLSearchParams();
     if (animal) params.set("animal", animal);
+    if (type) params.set("type", type);
     var qs = params.toString();
     var next = window.location.pathname + (qs ? "?" + qs : "");
     var current = window.location.pathname + window.location.search;
@@ -123,10 +131,11 @@
 
   function apply() {
     var animal = animalSelect.value;
+    var type = typeSelect.value;
     var shown = 0;
 
     for (var i = 0; i < items.length; i++) {
-      var on = matchesAnimal(items[i], animal);
+      var on = matchesAnimal(items[i], animal) && matchesType(items[i], type);
       items[i].hidden = !on;
       if (on) shown += 1;
     }
@@ -134,20 +143,24 @@
     var nextCount = "Showing " + shown + " of " + total;
     if (countEl.textContent !== nextCount) countEl.textContent = nextCount;
     emptyEl.hidden = shown !== 0;
-    syncUrl(animal);
+    syncUrl(animal, type);
   }
 
   animalSelect.addEventListener("change", apply);
+  typeSelect.addEventListener("change", apply);
 
   clearButton.addEventListener("click", function () {
-    if (animalSelect.value === "") return;
+    if (animalSelect.value === "" && typeSelect.value === "") return;
     animalSelect.value = "";
+    typeSelect.value = "";
     apply();
   });
 
   var params = new URLSearchParams(window.location.search);
   var animalParam = params.get("animal");
+  var typeParam = params.get("type");
   if (optionExists(animalSelect, animalParam)) animalSelect.value = animalParam;
+  if (optionExists(typeSelect, typeParam)) typeSelect.value = typeParam;
 
   apply();
 })();
