@@ -44,8 +44,46 @@
     <section class="carry" aria-labelledby="carry-title">
       <div class="wrap">
         <h2 id="carry-title">What we carry</h2>
-        <p class="lede">Feed for poultry, cattle, goats and horses, plus pet food and farm supplies.</p>
-        <p class="carry-action"><a class="carry-link" href="products.html">See what we carry</a></p>
+        <div class="filters" role="group" aria-label="Filter items">
+          <div class="filters-row">
+            <div class="filter-field">
+              <label for="filter-animal">Animal type</label>
+              <select id="filter-animal" autocomplete="off">
+                <option value="">All</option>
+                <optgroup label="Category">
+                  <option value="livestock">Livestock</option>
+                  <option value="poultry">Poultry</option>
+                  <option value="pet">Pet food</option>
+                </optgroup>
+                <optgroup label="Animal">
+                  <option value="dairy">Dairy cattle</option>
+                  <option value="beef">Beef cattle</option>
+                  <option value="calves">Calves</option>
+                  <option value="horse">Horses</option>
+                  <option value="chicken">Chickens</option>
+                  <option value="goat">Goats</option>
+                  <option value="sheep">Sheep</option>
+                  <option value="pig">Pigs</option>
+                  <option value="llama">Llamas</option>
+                  <option value="wild-bird">Wild birds</option>
+                  <option value="dog">Dogs</option>
+                  <option value="cat">Cats</option>
+                  <option value="deer">Deer</option>
+                </optgroup>
+              </select>
+            </div>
+            <button type="button" class="filter-clear" id="filter-clear">Clear</button>
+          </div>
+        </div>
+
+        <div id="filter-status" class="filter-status" aria-live="polite" aria-atomic="true">
+          <p id="filter-count" class="filter-count"></p>
+          <p id="filter-empty" class="filter-empty" hidden>No items match.</p>
+        </div>
+        <div id="catalog" class="grid"></div>
+        <noscript>
+          <p>The item list is in data/products.js and needs JavaScript to display.</p>
+        </noscript>
       </div>
     </section>
   </main>
@@ -67,5 +105,7 @@
       </nav>
     </div>
   </footer>
+  <script src="data/products.js"></script>
+  <script src="js/products.js"></script>
 </body>
 </html>

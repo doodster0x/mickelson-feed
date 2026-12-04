@@ -277,29 +277,6 @@ a:hover {
   margin-bottom: 1rem;
 }
 
-.carry-action {
-  margin: 0.15rem 0 0;
-}
-
-.carry-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  padding: 0.4rem 0.95rem;
-  background: var(--red);
-  color: #f6f1e6;
-  border: 1px solid var(--red);
-  text-decoration: none;
-  font-weight: 650;
-}
-
-.carry-link:hover {
-  background: #6e1012;
-  color: #f6f1e6;
-  text-decoration: none;
-}
-
 .page-intro {
   padding: 1.25rem 0 0.35rem;
 }

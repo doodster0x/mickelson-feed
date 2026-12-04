@@ -51,7 +51,7 @@ Variant A still has its own pages, styles, and the earlier contact block. It is 
 
 `products.html` builds one list of cards from `data/products.js`. `js/products.js` narrows that list in the browser by animal type. The select starts on **All**. **Clear** sets it back to All. An item with no animals stays visible only when Animal type is All. With JavaScript off, the cards do not render. The archived Variant A list is separate: its items are in the HTML, and `variant-a/js/products.js` filters those.
 
-The home page links to the full list. A link can still open a filtered list with `?animal=`. Livestock, poultry, and pet food use the product group (`?animal=livestock`, `?animal=poultry`, `?animal=pet`). The count line reads “Showing 3 of 7,” and it updates as the list changes. Query parameters other than `animal` are ignored.
+Home and What we carry both draw this list. With no `?animal=` param, the select stays on **All** and every product is shown. A link can still open a filtered list with `?animal=`. Livestock, poultry, and pet food use the product group (`?animal=livestock`, `?animal=poultry`, `?animal=pet`). The count line reads “Showing 3 of 7,” and it updates as the list changes. Query parameters other than `animal` are ignored.
 
 There is no organic filter. Do not add one, and do not set `data-organic`, until the mill confirms which products are organic. The script does not read that attribute.
 
