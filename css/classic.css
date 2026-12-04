@@ -357,14 +357,14 @@ a:hover {
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
-    min-height: clamp(28rem, 62vh, 36rem);
+    min-height: clamp(22rem, 50vh, 28rem);
   }
 
   .hero-photo {
     position: absolute;
     inset: 0;
     height: 100%;
-    object-position: 62% 60%;
+    object-position: 62% 52%;
   }
 
   .hero-shade {
