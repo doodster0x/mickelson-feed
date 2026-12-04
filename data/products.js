@@ -22,8 +22,7 @@ window.MICKELSON_PRODUCTS = [
     image: "assets/products/purina-layena-plus-free-range-40.jpg",
     imageAlt: "Bag of Purina Layena+ high protein layer pellets, net weight 40 lb",
     bagSize: "40 lb",
-    price: "$23.99",
-    sample: true
+    price: "$23.99"
   },
   {
     id: "nutrena-naturewise-chick-starter-40",
@@ -36,8 +35,7 @@ window.MICKELSON_PRODUCTS = [
     image: "assets/products/nutrena-naturewise-chick-starter-40.jpg",
     imageAlt: "Bag of Nutrena NatureWise Chick Starter Grower 18% protein crumble, non-medicated, 40 lb",
     bagSize: "40 lb",
-    price: "$17.99",
-    sample: true
+    price: "$17.99"
   },
   {
     id: "purina-goat-chow-plus-up-50",
@@ -50,8 +48,7 @@ window.MICKELSON_PRODUCTS = [
     image: "assets/products/purina-goat-chow-plus-up-50.jpg",
     imageAlt: "Bag of Purina goat feed for all lifestages, net weight 50 lb",
     bagSize: "50 lb",
-    price: "$31.99",
-    sample: true
+    price: "$31.99"
   },
   {
     id: "tribute-kalm-ultra-50",
@@ -64,8 +61,7 @@ window.MICKELSON_PRODUCTS = [
     image: "assets/products/tribute-kalm-ultra-50.jpg",
     imageAlt: "Bag of Tribute Kalm Ultra pelleted horse feed, net weight 50 lb",
     bagSize: "50 lb",
-    price: "$25.95",
-    sample: true
+    price: "$25.95"
   },
   {
     id: "purina-accuration-starter-50",
@@ -78,8 +74,7 @@ window.MICKELSON_PRODUCTS = [
     image: "assets/products/purina-accuration-starter-50.png",
     imageAlt: "Bag of Purina Accuration cattle starter, net weight 50 lb",
     bagSize: "50 lb",
-    price: "$20.99",
-    sample: true
+    price: "$20.99"
   },
   {
     id: "manna-pro-calf-manna-25",
@@ -92,8 +87,7 @@ window.MICKELSON_PRODUCTS = [
     image: "assets/products/manna-pro-calf-manna-25.jpg",
     imageAlt: "Bag of Manna Pro Calf-Manna performance supplement, net weight 25 lb",
     bagSize: "25 lb",
-    price: "$36.99",
-    sample: true
+    price: "$36.99"
   },
   {
     id: "purina-dog-chow-complete-chicken-44",
@@ -106,7 +100,6 @@ window.MICKELSON_PRODUCTS = [
     image: "assets/products/purina-dog-chow-complete-chicken-44.jpg",
     imageAlt: "Bag of Purina Dog Chow Complete Adult chicken flavor dry dog food, net weight 44 lb",
     bagSize: "44 lb",
-    price: "$28.99",
-    sample: true
+    price: "$28.99"
   }
 ];

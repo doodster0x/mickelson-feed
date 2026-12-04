@@ -1,4 +1,4 @@
 User-agent: *
 Disallow: /
 
-# Preview for the store owner. Do not index this site.
+# Do not index this site.
