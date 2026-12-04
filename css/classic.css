@@ -1,4 +1,4 @@
-/* Classic option for Mickelson Feed Company.
+/* Classic option for Mickelson's Feed Company.
    Original letterhead, tab row, and catalog. Serif headings, plain body
    text, paper ground, and the mill's barn red (#8b1518) for the tab bar
    and other accents. The home page opens with a full-width storefront
@@ -382,7 +382,7 @@ a:hover {
   }
 
   .hero-panel {
-    max-width: 34rem;
+    max-width: 37rem;
     padding: 1.15rem 1.25rem 1.25rem;
     border: 1px solid #c9c0ae;
     border-top: 3px solid var(--red);

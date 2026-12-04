@@ -1,6 +1,6 @@
-# Mickelson Feed Company
+# Mickelson's Feed Company
 
-Static website for Mickelson Feed Company, the family feed mill and farm store in Fall River, Wisconsin. Plain HTML and CSS, with a script that draws and filters the product list. No build step. The root contact page lists the street address, phone, and email from the mill's Facebook page, plus store hours.
+Static website for Mickelson's Feed Company, the family feed mill and farm store in Fall River, Wisconsin. Plain HTML and CSS, with a script that draws and filters the product list. No build step. The root contact page lists the street address, phone, and email from the mill's Facebook page, plus store hours.
 
 The site at the repository root is the classic letterhead: a tab row (Home, What we carry, About, Contact), paper ground, and barn red `#8b1518`. Libre Baskerville is the heading face. The earlier barn-sign design (Variant A) is archived in [`variant-a/`](variant-a/index.html) and is not the public home page.
 
