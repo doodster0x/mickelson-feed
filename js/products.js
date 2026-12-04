@@ -1,7 +1,8 @@
 /* Renders data/products.js into one list.
    Animal type and feed type combine with AND. An empty select means All.
-   Category values livestock, poultry, and pet match the product group.
-   Other animal values match the animal tags.
+   Animal values match the animal tags on each item.
+   A query value that is not one of those options, including the old
+   category values livestock, poultry, and pet, leaves Animal type on All.
    Items with no animals stay visible only when Animal type is All.
    This script does not read an organic flag. There is no organic filter. */
 (function () {
@@ -17,13 +18,6 @@
     return;
   }
 
-  var groupValues = {
-    livestock: true,
-    poultry: true,
-    pet: true,
-    supplies: true
-  };
-
   function localSrc(src) {
     if (!src || /^[a-z]+:/i.test(src) || src.indexOf("//") === 0) {
       return "images/feed-bag.svg";
@@ -37,7 +31,6 @@
     article.setAttribute("data-product", "");
     article.setAttribute("data-animals", (item.animals || []).join(" "));
     article.setAttribute("data-types", item.type || "");
-    article.setAttribute("data-group", item.group || "");
 
     var img = document.createElement("img");
     img.src = localSrc(item.image);
@@ -101,7 +94,6 @@
 
   function matchesAnimal(item, animal) {
     if (!animal) return true;
-    if (groupValues[animal]) return item.getAttribute("data-group") === animal;
     return tokens(item, "data-animals").indexOf(animal) !== -1;
   }
 

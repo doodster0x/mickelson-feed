@@ -1,7 +1,8 @@
 /* Classic option for Mickelson Feed Company.
    Original letterhead, tab row, and catalog. Serif headings, plain body
    text, paper ground, and the mill's barn red (#8b1518) for the tab bar
-   and other accents. No full-screen hero. */
+   and other accents. The home page opens with a full-width storefront
+   photograph. */
 
 @font-face {
   font-family: "Libre Baskerville";
@@ -219,29 +220,40 @@ a:hover {
 }
 
 .hero {
-  background: #e7d9c8 url("../images/hero-band.svg") center / cover no-repeat;
-  padding: 1rem 0 1.05rem;
+  position: relative;
+  background: #241c14;
+  overflow: hidden;
+}
+
+.hero-photo {
+  display: block;
+  width: 100%;
+  height: 18.5rem;
+  object-fit: cover;
+  object-position: center 34%;
+}
+
+.hero-shade {
+  display: none;
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  margin-top: -2.25rem;
 }
 
 .hero-panel {
-  background: rgba(243, 239, 230, 0.94);
-  border: 1px solid #c9c0ae;
-  padding: 0.8rem 1rem 0.85rem;
-  max-width: 34rem;
-}
-
-.kicker {
-  margin: 0 0 0.15rem;
-  font-size: 0.78rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--red);
+  background: rgba(243, 239, 230, 0.97);
+  border-top: 3px solid var(--red);
+  border-bottom: 1px solid #c9c0ae;
+  padding: 1.1rem 1rem 1.2rem;
 }
 
 .hero h1,
 .page-intro h1,
 .product-group h2,
-.carry h2,
 .prose h2 {
   font-family: var(--serif);
   font-weight: 400;
@@ -249,8 +261,8 @@ a:hover {
 }
 
 .hero h1 {
-  margin: 0 0 0.2rem;
-  font-size: 1.7rem;
+  margin: 0 0 0.25rem;
+  font-size: clamp(1.7rem, 4.2vw, 2.25rem);
 }
 
 .tagline {
@@ -260,16 +272,122 @@ a:hover {
   font-size: 1.05rem;
 }
 
-.carry {
-  padding: 1.15rem 0 2rem;
+.hero .tagline {
+  font-size: 1.15rem;
 }
 
-.carry h2,
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 0.95rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 15rem;
+  min-height: 48px;
+  padding: 0.55rem 1rem;
+  white-space: nowrap;
+  background: var(--red);
+  color: #f6f1e6;
+  border: 2px solid var(--red);
+  font-weight: 650;
+  line-height: 1.3;
+  text-align: center;
+  text-decoration: none;
+}
+
+.btn:hover {
+  background: color-mix(in srgb, var(--red) 82%, black);
+  border-color: color-mix(in srgb, var(--red) 82%, black);
+  color: #f6f1e6;
+  text-decoration: none;
+}
+
+.btn-alt {
+  background: transparent;
+  color: var(--red);
+}
+
+.btn-alt:hover {
+  background: var(--red);
+  border-color: var(--red);
+  color: #f6f1e6;
+}
+
+.btn:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.home-intro {
+  padding: 1.5rem 0 2.35rem;
+}
+
+.home-copy p {
+  max-width: 40rem;
+}
+
+.home-copy > p a {
+  font-weight: 650;
+}
+
+.home-cta {
+  margin-top: 1.15rem;
+}
+
+.home-cta .btn {
+  flex: 0 1 auto;
+  width: 100%;
+  max-width: 18rem;
+}
+
 .page-intro h1 {
   margin: 0 0 0.45rem;
   padding-bottom: 0.35rem;
   border-bottom: 1px solid var(--line);
   font-size: 1.7rem;
+}
+
+@media (min-width: 800px) {
+  .hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: clamp(28rem, 62vh, 36rem);
+  }
+
+  .hero-photo {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    object-position: 62% 40%;
+  }
+
+  .hero-shade {
+    display: block;
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(36, 28, 20, 0.08) 0%, rgba(36, 28, 20, 0.12) 42%, rgba(36, 28, 20, 0.5) 100%);
+    pointer-events: none;
+  }
+
+  .hero-copy {
+    width: min(60rem, calc(100% - 2rem));
+    margin: 0 auto;
+    padding-bottom: 1.75rem;
+  }
+
+  .hero-panel {
+    max-width: 34rem;
+    padding: 1.15rem 1.25rem 1.25rem;
+    border: 1px solid #c9c0ae;
+    border-top: 3px solid var(--red);
+    background: rgba(243, 239, 230, 0.96);
+  }
 }
 
 .lede {
@@ -589,9 +707,11 @@ select {
     gap: 0.1rem;
   }
 
-  .hero h1,
-  .page-intro h1,
-  .carry h2 {
+  .page-intro h1 {
     font-size: 1.45rem;
+  }
+
+  .home-cta .btn {
+    max-width: none;
   }
 }
