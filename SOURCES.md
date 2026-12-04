@@ -1,6 +1,6 @@
 # Sample product sources
 
-Prices and pictures on the What we carry page are samples for a preview. They are not Mickelson Feed Company prices, and they are not a stock list. Each price and picture below was taken from a page opened on 4 December 2026. Call the store for current availability and pricing.
+Prices and pictures on the What we carry page are samples for a preview. They are not Mickelson's Feed Company prices, and they are not a stock list. Each price and picture below was taken from a page opened on 4 December 2026. Call the store for current availability and pricing.
 
 | Product | Brand | Bag | Sample price | Price page | Image |
 | --- | --- | --- | --- | --- | --- |
