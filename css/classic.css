@@ -5,7 +5,7 @@
 
 @font-face {
   font-family: "Libre Baskerville";
-  src: url("../../fonts/LibreBaskerville.ttf") format("truetype");
+  src: url("../fonts/LibreBaskerville.ttf") format("truetype");
   font-weight: 400 700;
   font-style: normal;
   font-display: swap;
@@ -13,7 +13,7 @@
 
 @font-face {
   font-family: "Libre Baskerville";
-  src: url("../../fonts/LibreBaskerville-Italic.ttf") format("truetype");
+  src: url("../fonts/LibreBaskerville-Italic.ttf") format("truetype");
   font-weight: 400 700;
   font-style: italic;
   font-display: swap;
@@ -473,8 +473,8 @@ select {
   display: block;
   width: 100%;
   aspect-ratio: 4 / 3;
-  object-fit: cover;
-  background: #f0e6da;
+  object-fit: contain;
+  background: #fff;
   border-bottom: 1px solid var(--line);
 }
 
@@ -507,10 +507,31 @@ select {
   color: var(--ink);
 }
 
+.bag-size {
+  margin: 0;
+  color: var(--muted);
+}
+
+.sample-flag {
+  margin: 0;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+
 .price {
   margin: 0.45rem 0 0;
   padding-top: 0.45rem;
   border-top: 1px solid var(--line);
+  font-weight: 650;
+}
+
+.sample-note {
+  margin: 0.75rem 0 0;
+  padding: 0.75rem 0.9rem;
+  border: 2px solid var(--red);
+  background: #fff;
   font-weight: 650;
 }
 

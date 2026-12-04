@@ -1,5 +1,4 @@
 User-agent: *
-Allow: /
+Disallow: /
 
-# Sitemap and canonical host are intentionally unset.
-# GitHub Pages is not enabled, and mickelsonfeed.com is not pointed here.
+# Preview for the store owner. Do not index this site.
