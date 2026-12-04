@@ -500,12 +500,8 @@ address {
 }
 
 .filter-field {
-  flex: 1 1 12rem;
+  flex: 0 1 18rem;
   min-width: min(100%, 12rem);
-}
-
-.filter-search {
-  flex: 1 1 16rem;
 }
 
 .filter-field label {
@@ -514,16 +510,7 @@ address {
   font-size: 0.92rem;
 }
 
-.filter-hint {
-  display: block;
-  margin-top: 0.12rem;
-  color: var(--muted);
-  font-size: 0.82rem;
-  font-weight: 400;
-}
-
 select,
-.filter-search input,
 .filter-clear {
   font: inherit;
   color: var(--ink);
@@ -531,20 +518,13 @@ select,
   border-radius: 0;
 }
 
-select,
-.filter-search input {
+select {
   display: block;
   width: 100%;
   max-width: 18rem;
   padding: 0.35rem 0.5rem;
   background: #fff;
   border: 1px solid #7d7468;
-}
-
-.filter-search input {
-  max-width: 22rem;
-  -webkit-appearance: none;
-  appearance: none;
 }
 
 .filter-clear {
@@ -711,13 +691,11 @@ select,
     grid-template-columns: 1fr;
   }
 
-  .filter-field,
-  .filter-search {
+  .filter-field {
     flex-basis: 100%;
   }
 
   select,
-  .filter-search input,
   .filter-clear {
     max-width: none;
     width: 100%;
