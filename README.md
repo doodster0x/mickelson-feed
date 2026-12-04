@@ -28,7 +28,7 @@ Pages:
 
 Root site, with a tab row across the top (Home, What we carry, About, Contact):
 
-- `index.html` — a short background band, then a brief What we carry
+- `index.html` — storefront photograph, a short introduction, and a link to what we carry
 - `products.html` — item cards with brand, feed type, bag size, picture, and price, plus search, animal type, and feed type
 - `about.html` — a short story. The photo figure is empty until an owner-supplied picture is added.
 - `contact.html` — 107 S Main St, Fall River, WI 53932, phone, email, hours, and directions
@@ -51,7 +51,7 @@ Variant A still has its own pages, styles, and the earlier contact block. It is 
 
 `products.html` builds one list of cards from `data/products.js`. `js/products.js` narrows that list in the browser. Search, animal type, and feed type combine with AND. Search matches the product name, brand, feed type, and animal. Each select starts on **All**. **Clear** resets the search box and both selects. An item with no animals stays visible only when Animal type is All. With JavaScript off, the cards do not render. The archived Variant A list is separate: its items are in the HTML, and `variant-a/js/products.js` filters those.
 
-Home category cards link here with a query string, and the animal select shows that choice. Livestock, poultry, and pet food use the product group (`?animal=livestock`, `?animal=poultry`, `?animal=pet`). The supplies card links to the full list, because no supply items are in the catalog yet. A feed-type link uses `?type=`, and a search link uses `?q=`. The count line reads “Showing 3 of 7,” and it updates as the list changes.
+The home page links to this list with no filter. A feed-type link uses `?type=`, an animal link uses `?animal=` with one of the animal values below, and a search link uses `?q=`. An animal value that is not in the drop-down, including the old category values `livestock`, `poultry`, and `pet`, leaves Animal type on All. The count line reads “Showing 3 of 7,” and it updates as the list changes.
 
 There is no organic filter. Do not add one, and do not set `data-organic`, until the mill confirms which products are organic. The script does not read that attribute.
 
@@ -60,9 +60,6 @@ Animal type:
 | Option | `value` |
 | --- | --- |
 | All | *(empty)* |
-| Livestock | `livestock` |
-| Poultry | `poultry` |
-| Pet food | `pet` |
 | Dairy cattle | `dairy` |
 | Beef cattle | `beef` |
 | Calves | `calves` |
@@ -77,7 +74,7 @@ Animal type:
 | Cats | `cat` |
 | Deer | `deer` |
 
-Livestock, Poultry, and Pet food match the product group. The other animal options match the animal tags on each item. Dairy cattle, beef cattle, and calves are separate because the page already lists those lines separately. Chickens is the poultry line named on the page (the products are chicken feed). A specific animal such as Chickens can also match a livestock item that lists that animal.
+Each animal option matches the animal tags on an item. Dairy cattle, beef cattle, and calves are separate because the page already lists those lines separately. Chickens is the poultry line named on the page (the products are chicken feed). A specific animal such as Chickens can also match a livestock item that lists that animal.
 
 Feed type:
 
@@ -147,7 +144,7 @@ Copy stays inside the November 14, 2026 research and the approved mockup.
 Anything that still needs a yes or no is an HTML comment starting with `TODO(owner):`.
 
 1. **Hours.** The root site lists Monday–Friday 9:00 AM - 5:00 PM, Saturday 8:00 AM - 12:00 PM, and Sunday Closed. Older directory listings did not all agree. Change this only if the mill gives a different schedule.
-2. **Storefront photograph.** The home banner is a drawing of a mill skyline, not a photograph of the storefront. About has an empty figure for a mill photo. Add an owner-supplied photo there. Do not use a generated picture of the building.
+2. **Storefront photograph.** Home and About use `images/storefront.jpg`. Do not replace it with a generated picture of the building.
 3. **Owner’s name.** Do not publish one. LinkedIn and farmranch.org name Mark Mickelson; that name is not on the Facebook page and is not confirmed for this site. It is not in the HTML.
 4. **Other pet brands.** Do not add Diamond, American Natural Premium, Nutri Source, or Canidae unless they are confirmed. Those names are only in 2014 directory copy. Fromm is the confirmed line.
 5. **Calf pellets and milk replacers.** Named in 2014 copy, not listed here. Calf starters are on the page, following the mockup. Confirm they are still current.
