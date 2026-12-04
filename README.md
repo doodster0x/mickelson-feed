@@ -17,7 +17,7 @@ Open [http://127.0.0.1:8080/](http://127.0.0.1:8080/).
 Pages:
 
 - `index.html` — home
-- `products.html` — what we carry, with search plus animal and feed-type filters (`js/products.js`)
+- `products.html` — what we carry, with an animal-type filter (`js/products.js`)
 - `about.html` — our story, with a spot ready for a mill photo
 - `contact.html` — street address, phone, email, hours, and a directions link
 - `404.html` — not-found page
@@ -29,7 +29,7 @@ Pages:
 Root site, with a tab row across the top (Home, What we carry, About, Contact):
 
 - `index.html` — a short background band, then a brief What we carry
-- `products.html` — item cards with brand, feed type, bag size, picture, and price, plus search, animal type, and feed type
+- `products.html` — one list of item cards with brand, feed type, bag size, picture, and price, plus an animal-type filter
 - `about.html` — a short story. The photo figure is empty until an owner-supplied picture is added.
 - `contact.html` — 107 S Main St, Fall River, WI 53932, phone, email, hours, and directions
 - `404.html` — not-found page
@@ -49,9 +49,9 @@ Variant A still has its own pages, styles, and the earlier contact block. It is 
 
 ## What we carry filters
 
-`products.html` builds one list of cards from `data/products.js`. `js/products.js` narrows that list in the browser. Search, animal type, and feed type combine with AND. Search matches the product name, brand, feed type, and animal. Each select starts on **All**. **Clear** resets the search box and both selects. An item with no animals stays visible only when Animal type is All. With JavaScript off, the cards do not render. The archived Variant A list is separate: its items are in the HTML, and `variant-a/js/products.js` filters those.
+`products.html` builds one list of cards from `data/products.js`. `js/products.js` narrows that list in the browser by animal type. The select starts on **All**. **Clear** sets it back to All. An item with no animals stays visible only when Animal type is All. With JavaScript off, the cards do not render. The archived Variant A list is separate: its items are in the HTML, and `variant-a/js/products.js` filters those.
 
-Home category cards link here with a query string, and the animal select shows that choice. Livestock, poultry, and pet food use the product group (`?animal=livestock`, `?animal=poultry`, `?animal=pet`). The supplies card links to the full list, because no supply items are in the catalog yet. A feed-type link uses `?type=`, and a search link uses `?q=`. The count line reads “Showing 3 of 7,” and it updates as the list changes.
+The home page links to the full list. A link can still open a filtered list with `?animal=`. Livestock, poultry, and pet food use the product group (`?animal=livestock`, `?animal=poultry`, `?animal=pet`). The count line reads “Showing 3 of 7,” and it updates as the list changes. Query parameters other than `animal` are ignored.
 
 There is no organic filter. Do not add one, and do not set `data-organic`, until the mill confirms which products are organic. The script does not read that attribute.
 
@@ -79,18 +79,7 @@ Animal type:
 
 Livestock, Poultry, and Pet food match the product group. The other animal options match the animal tags on each item. Dairy cattle, beef cattle, and calves are separate because the page already lists those lines separately. Chickens is the poultry line named on the page (the products are chicken feed). A specific animal such as Chickens can also match a livestock item that lists that animal.
 
-Feed type:
-
-| Option | `value` |
-| --- | --- |
-| All | *(empty)* |
-| Complete / custom feed | `feed` |
-| Supplements and minerals | `supplements` |
-| Starters | `starters` |
-| Pet food | `pet-food` |
-| Seed | `seed` |
-| Salts | `salts` |
-| Fertilizer and farm supplies | `farm-supplies` |
+Each product still has a feed type in `data/products.js` (`feed`, `supplements`, `starters`, `pet-food`, `seed`, `salts`, or `farm-supplies`). The page does not filter by it.
 
 ### Add a product later
 
@@ -105,7 +94,7 @@ The archived Variant A list is still HTML. Add an item there in the matching sec
 - `data-animals` — one or more animal `value`s, separated by spaces. Omit it when the item is not for one animal. Salts, fertilizer, and other farm supplies have no animal.
 - `data-types` — one or more feed-type `value`s, separated by spaces.
 - A shared line stays one item. "Goat, sheep, pig, and llama feed" is tagged `goat sheep pig llama`, not split into four products.
-- A new animal or feed type needs a new `<option value="...">` in that select, using the same token on the items. Do not invent an option the page does not already carry.
+- A new animal needs a new `<option value="...">` in the Animal type select, using the same token on the items. Do not invent an option the page does not already carry. The archived Variant A page still has a feed-type select; a new feed type there needs a matching option.
 - `data-organic="true"` is reserved for later. Leave it off until the mill confirms it, and add a filter for it only then.
 
 If nothing matches, the root page says “No items match.” The archived Variant A page still points an empty filter result at the mill phone.
@@ -136,8 +125,8 @@ The font files are unmodified. Cinzel and Libre Baskerville are variable fonts (
 
 Copy stays inside the November 14, 2026 research and the approved mockup.
 
-- Established in Fall River on September 15, 1968 (Facebook about text). One directory says 1964. The site uses 1968.
-- Original mill built in the mid-1800s. In the Mickelson family since 1968. On the Crawfish River in Fall River (Fromm Family retailer page, written in the store’s voice).
+- The About page says the Mickelson family has run the mill since September 1968. Facebook about text says September 15, 1968. One directory says 1964.
+- The original mill dates back to the mid-1800s. The mill is on the Crawfish River in Fall River (Fromm Family retailer page, written in the store’s voice).
 - Tagline “Far Better Quality Feeds” from the mill’s earlier website (archived 2010).
 - Custom dairy supplements, custom dairy and beef feeds, horse feed, chicken feed, goats, sheep, pigs, llamas, wild bird feed, dog and cat food, Fromm Family (confirmed on Fromm’s retailer locator), deer minerals, deer feed, food-plot seed, salts, and fertilizer.
 - Address, phone `(920) 484-3414`, email `mickelsonfeed@gmail.com`, and Facebook `https://www.facebook.com/mickelsonfeed`.
@@ -154,7 +143,7 @@ Anything that still needs a yes or no is an HTML comment starting with `TODO(own
 6. **Horse feeds “from foals to seniors.”** 2014 wording. Not used until confirmed.
 7. **Full livestock list.** The page names horses, chickens, goats, sheep, pigs, llamas, and wild birds. Directory listings also include dairy cattle, calves, steers, lambs, and pigeons. Confirm before adding those by name. Dairy and beef are already covered under custom feed.
 8. **Herbicides, water softener salt, ice melt, and delivery.** Directory mentions only. Not advertised.
-9. **Founding year.** The site uses September 15, 1968. Confirm before switching to the 1964 date from one directory.
+9. **Founding year.** The site says September 1968, not a day of the month. Confirm before switching to the 1964 date from one directory.
 10. **Footer credit.** Left blank on purpose. An optional name is fine. Do not add a price for the website.
 11. **Email inbox.** `mickelsonfeed@gmail.com` is the address on the Facebook page and Nextdoor, and it is the address this site should use. Confirm the inbox is the one the mill wants on a public page.
 12. **Do not add** the YellowBot fax number (a Michigan area code, and not this mill), an Instagram account (not verified), star ratings, or testimonials.
