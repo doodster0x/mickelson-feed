@@ -1,6 +1,6 @@
 # Mickelson Feed Company
 
-Static website for Mickelson Feed Company, the family feed mill and farm store in Fall River, Wisconsin. Plain HTML and CSS, with a script that draws and filters the product list. No build step. The root contact page lists the street address, phone, and email from the mill's Facebook page. It does not list store hours.
+Static website for Mickelson Feed Company, the family feed mill and farm store in Fall River, Wisconsin. Plain HTML and CSS, with a script that draws and filters the product list. No build step. The root contact page lists the street address, phone, and email from the mill's Facebook page, plus store hours.
 
 The site at the repository root is the classic letterhead: a tab row (Home, What we carry, About, Contact), paper ground, and barn red `#8b1518`. Libre Baskerville is the heading face. The earlier barn-sign design (Variant A) is archived in [`variant-a/`](variant-a/index.html) and is not the public home page.
 
@@ -18,8 +18,8 @@ Pages:
 
 - `index.html` — home
 - `products.html` — what we carry, with search plus animal and feed-type filters (`js/products.js`)
-- `about.html` — our story, with an exterior photo of the mill
-- `contact.html` — street address, phone, email, and a directions link (no store hours)
+- `about.html` — our story, with a spot ready for a mill photo
+- `contact.html` — street address, phone, email, hours, and a directions link
 - `404.html` — not-found page
 
 `404.html` is the not-found screen. A local static server does not serve it automatically. GitHub Pages will use it for missing URLs once Pages is turned on.
@@ -30,13 +30,13 @@ Root site, with a tab row across the top (Home, What we carry, About, Contact):
 
 - `index.html` — a short background band, then a brief What we carry
 - `products.html` — item cards with brand, feed type, bag size, picture, and price, plus search, animal type, and feed type
-- `about.html` — a short story and an exterior photo of the mill
-- `contact.html` — 107 S Main St, Fall River, WI 53932, phone, email, and directions
+- `about.html` — a short story. The photo figure is empty until an owner-supplied picture is added.
+- `contact.html` — 107 S Main St, Fall River, WI 53932, phone, email, hours, and directions
 - `404.html` — not-found page
 
-The contact page lists that street address, `(920) 484-3414`, and `mickelsonfeed@gmail.com`. It does not list store hours. Do not add a weekly schedule there.
+The contact page lists that street address, `(920) 484-3414`, `mickelsonfeed@gmail.com`, and these hours: Monday–Friday 9:00 AM - 5:00 PM, Saturday 8:00 AM - 12:00 PM, Sunday Closed.
 
-Cards are filled from [`data/products.js`](data/products.js). Pictures are local files under `assets/products/`. Prices on the page were copied from retailer or manufacturer pages. Each source URL is in [`SOURCES.md`](SOURCES.md). Do not invent a product, a price, or a picture. There is no organic field and no organic filter. The About photo is noted in `SOURCES.md` and will be replaced with an owner-supplied photo.
+Cards are filled from [`data/products.js`](data/products.js). Pictures are local files under `assets/products/`. Prices on the page were copied from retailer or manufacturer pages. Each source URL is in [`SOURCES.md`](SOURCES.md). Do not invent a product, a price, or a picture. There is no organic field and no organic filter.
 
 ## Archived Variant A
 
@@ -146,8 +146,8 @@ Copy stays inside the November 14, 2026 research and the approved mockup.
 
 Anything that still needs a yes or no is an HTML comment starting with `TODO(owner):`.
 
-1. **Hours.** Do not publish a schedule. MapQuest, exa.ai, Voofla, and Vet Lookup show weekdays 9 AM–5 PM and Saturday 8 AM–12 PM. YellowBot and CMac show 7:30 AM–5:00 PM weekdays. Nextdoor shows 9:00 AM–3:00 PM. The Fromm page shows a garbled 7:30 PM–6:00 PM. The Facebook page listed no hours. The root contact page leaves an HTML comment where a schedule can be added later, and it does not publish hours.
-2. **Storefront photograph.** The home banner is a drawing of a mill skyline, not a photograph of the storefront. The About page uses a temporary exterior photo from the mill's Facebook page. Replace both with owner-supplied photos. Do not use a generated picture of the building.
+1. **Hours.** The root site lists Monday–Friday 9:00 AM - 5:00 PM, Saturday 8:00 AM - 12:00 PM, and Sunday Closed. Older directory listings did not all agree. Change this only if the mill gives a different schedule.
+2. **Storefront photograph.** The home banner is a drawing of a mill skyline, not a photograph of the storefront. About has an empty figure for a mill photo. Add an owner-supplied photo there. Do not use a generated picture of the building.
 3. **Owner’s name.** Do not publish one. LinkedIn and farmranch.org name Mark Mickelson; that name is not on the Facebook page and is not confirmed for this site. It is not in the HTML.
 4. **Other pet brands.** Do not add Diamond, American Natural Premium, Nutri Source, or Canidae unless they are confirmed. Those names are only in 2014 directory copy. Fromm is the confirmed line.
 5. **Calf pellets and milk replacers.** Named in 2014 copy, not listed here. Calf starters are on the page, following the mockup. Confirm they are still current.

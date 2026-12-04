@@ -375,7 +375,28 @@ address {
 }
 
 .mill-photo {
+  margin: 0;
+}
+
+.mill-photo:has(img) {
   margin: 0 0 1.15rem;
+}
+
+.hours {
+  margin: 1.35rem 0 0;
+  max-width: 36rem;
+}
+
+.hours h2 {
+  margin: 0 0 0.35rem;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 1.35rem;
+  line-height: 1.25;
+}
+
+.hours .facts div {
+  grid-template-columns: 11rem 1fr;
 }
 
 .mill-photo img {
@@ -578,6 +599,10 @@ select,
   padding: 0.1rem 0;
 }
 
+.footer-hours {
+  margin-top: 0.15rem;
+}
+
 .footer-nav {
   margin-top: 0.8rem;
 }
@@ -625,7 +650,8 @@ select,
     width: 100%;
   }
 
-  .facts div {
+  .facts div,
+  .hours .facts div {
     grid-template-columns: 1fr;
     gap: 0.1rem;
   }
