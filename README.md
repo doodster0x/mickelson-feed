@@ -1,10 +1,10 @@
 # Mickelson Feed Company
 
-Static website for Mickelson Feed Company, the family feed mill and farm store in Fall River, Wisconsin. Plain HTML and CSS, with a script that draws and filters the sample catalog. No build step. The root contact page keeps location, phone, email, and hours as placeholders.
+Static website for Mickelson Feed Company, the family feed mill and farm store in Fall River, Wisconsin. Plain HTML and CSS, with a script that draws and filters the product list. No build step. The root contact page lists the street address, phone, and email from the mill's Facebook page. It does not list store hours.
 
 The site at the repository root is the classic letterhead: a tab row (Home, What we carry, About, Contact), paper ground, and barn red `#8b1518`. Libre Baskerville is the heading face. The earlier barn-sign design (Variant A) is archived in [`variant-a/`](variant-a/index.html) and is not the public home page.
 
-## Preview locally
+## View locally
 
 From the repository root:
 
@@ -17,28 +17,26 @@ Open [http://127.0.0.1:8080/](http://127.0.0.1:8080/).
 Pages:
 
 - `index.html` — home
-- `products.html` — what we carry, with animal and feed-type filters (`js/products.js`)
-- `about.html` — our story
-- `contact.html` — placeholders only (no street address, phone, or hours)
+- `products.html` — what we carry, with search plus animal and feed-type filters (`js/products.js`)
+- `about.html` — our story, with an exterior photo of the mill
+- `contact.html` — street address, phone, email, and a directions link (no store hours)
 - `404.html` — not-found page
 
-`404.html` is what you open to preview that screen. A local static server does not serve it automatically. GitHub Pages will use it for missing URLs once Pages is turned on.
+`404.html` is the not-found screen. A local static server does not serve it automatically. GitHub Pages will use it for missing URLs once Pages is turned on.
 
 ## Pages
 
 Root site, with a tab row across the top (Home, What we carry, About, Contact):
 
 - `index.html` — a short background band, then a brief What we carry
-- `products.html` — sample item cards with brand, feed type, bag size, picture, and a sample retail price, plus animal-type and feed-type filters
-- `about.html` — a short story
-- `contact.html` — placeholders only
+- `products.html` — item cards with brand, feed type, bag size, picture, and price, plus search, animal type, and feed type
+- `about.html` — a short story and an exterior photo of the mill
+- `contact.html` — 107 S Main St, Fall River, WI 53932, phone, email, and directions
 - `404.html` — not-found page
 
-The contact page does not list a street address, a phone number, or store hours. Do not add a personal address, an invented phone number, or a weekly schedule there.
+The contact page lists that street address, `(920) 484-3414`, and `mickelsonfeed@gmail.com`. It does not list store hours. Do not add a weekly schedule there.
 
-Cards are filled from [`data/products.js`](data/products.js). Pictures are local files under `assets/products/`. Prices on the page are samples copied from retailer or manufacturer pages. Each source URL is in [`SOURCES.md`](SOURCES.md). Do not invent a product, a price, or a picture. There is no organic field and no organic filter.
-
-The products page says: “Sample products and prices for preview only. Call the store for current availability and pricing.”
+Cards are filled from [`data/products.js`](data/products.js). Pictures are local files under `assets/products/`. Prices on the page were copied from retailer or manufacturer pages. Each source URL is in [`SOURCES.md`](SOURCES.md). Do not invent a product, a price, or a picture. There is no organic field and no organic filter. The About photo is noted in `SOURCES.md` and will be replaced with an owner-supplied photo.
 
 ## Archived Variant A
 
@@ -51,7 +49,9 @@ Variant A still has its own pages, styles, and the earlier contact block. It is 
 
 ## What we carry filters
 
-`products.html` builds the cards from `data/products.js`. `js/products.js` narrows that list in the browser. Animal type and feed type combine with AND. Each select starts on **All**. **Clear filters** sets both back to All. An item with no animals stays visible only when Animal type is All. With JavaScript off, the cards do not render. The archived Variant A list is separate: its items are in the HTML, and `variant-a/js/products.js` filters those.
+`products.html` builds one list of cards from `data/products.js`. `js/products.js` narrows that list in the browser. Search, animal type, and feed type combine with AND. Search matches the product name, brand, feed type, and animal. Each select starts on **All**. **Clear** resets the search box and both selects. An item with no animals stays visible only when Animal type is All. With JavaScript off, the cards do not render. The archived Variant A list is separate: its items are in the HTML, and `variant-a/js/products.js` filters those.
+
+Home category cards link here with a query string, and the animal select shows that choice. Livestock, poultry, and pet food use the product group (`?animal=livestock`, `?animal=poultry`, `?animal=pet`). The supplies card links to the full list, because no supply items are in the catalog yet. A feed-type link uses `?type=`, and a search link uses `?q=`. The count line reads “Showing 3 of 7,” and it updates as the list changes.
 
 There is no organic filter. Do not add one, and do not set `data-organic`, until the mill confirms which products are organic. The script does not read that attribute.
 
@@ -60,6 +60,9 @@ Animal type:
 | Option | `value` |
 | --- | --- |
 | All | *(empty)* |
+| Livestock | `livestock` |
+| Poultry | `poultry` |
+| Pet food | `pet` |
 | Dairy cattle | `dairy` |
 | Beef cattle | `beef` |
 | Calves | `calves` |
@@ -74,7 +77,7 @@ Animal type:
 | Cats | `cat` |
 | Deer | `deer` |
 
-Dairy cattle, beef cattle, and calves are separate because the page already lists those lines separately. Chickens is the poultry named on the page (the product is chicken feed).
+Livestock, Poultry, and Pet food match the product group. The other animal options match the animal tags on each item. Dairy cattle, beef cattle, and calves are separate because the page already lists those lines separately. Chickens is the poultry line named on the page (the products are chicken feed). A specific animal such as Chickens can also match a livestock item that lists that animal.
 
 Feed type:
 
@@ -105,7 +108,7 @@ The archived Variant A list is still HTML. Add an item there in the matching sec
 - A new animal or feed type needs a new `<option value="...">` in that select, using the same token on the items. Do not invent an option the page does not already carry.
 - `data-organic="true"` is reserved for later. Leave it off until the mill confirms it, and add a filter for it only then.
 
-If nothing matches, the root page says “No items match those filters.” There is still no online order form. The archived Variant A page still points an empty filter result at the mill phone.
+If nothing matches, the root page says “No items match.” The archived Variant A page still points an empty filter result at the mill phone.
 
 ## Hosting
 
@@ -113,11 +116,11 @@ A GitHub Actions workflow (`.github/workflows/pages.yml`) deploys the repository
 
 `.nojekyll` is at the repository root so Pages serves these files as they are, instead of running them through Jekyll.
 
-`robots.txt` disallows all crawlers. Every HTML page, including the archived Variant A pages, has `<meta name="robots" content="noindex, nofollow">`. This is a preview for the owner.
+`robots.txt` disallows all crawlers. Every HTML page, including the archived Variant A pages, has `<meta name="robots" content="noindex, nofollow">`. The site is not offered for indexing yet.
 
 `mickelsonfeed.com` already exists and was still a parked GoDaddy page when this copy was written (November 2026). Do not point that domain here until someone changes DNS on purpose.
 
-When a public URL exists, add absolute `og:image` and canonical URLs. The Open Graph tags are relative for now, which is enough for local preview and not enough for Facebook or Slack.
+When a public URL exists, add absolute `og:image` and canonical URLs. The Open Graph tags are relative for now, which is enough while checking the site locally and not enough for Facebook or Slack.
 
 ## Fonts
 
@@ -143,8 +146,8 @@ Copy stays inside the November 14, 2026 research and the approved mockup.
 
 Anything that still needs a yes or no is an HTML comment starting with `TODO(owner):`.
 
-1. **Hours.** Do not publish a schedule. MapQuest, exa.ai, Voofla, and Vet Lookup show weekdays 9 AM–5 PM and Saturday 8 AM–12 PM. YellowBot and CMac show 7:30 AM–5:00 PM weekdays. Nextdoor shows 9:00 AM–3:00 PM. The Fromm page shows a garbled 7:30 PM–6:00 PM. The Facebook page listed no hours. The site says “Call for current hours.”
-2. **Storefront photograph.** The home banner is a painted placeholder labeled “Photo coming / Mill storefront.” Replace it with a real photo of the mill. Do not use a generated picture of the building.
+1. **Hours.** Do not publish a schedule. MapQuest, exa.ai, Voofla, and Vet Lookup show weekdays 9 AM–5 PM and Saturday 8 AM–12 PM. YellowBot and CMac show 7:30 AM–5:00 PM weekdays. Nextdoor shows 9:00 AM–3:00 PM. The Fromm page shows a garbled 7:30 PM–6:00 PM. The Facebook page listed no hours. The root contact page leaves an HTML comment where a schedule can be added later, and it does not publish hours.
+2. **Storefront photograph.** The home banner is a drawing of a mill skyline, not a photograph of the storefront. The About page uses a temporary exterior photo from the mill's Facebook page. Replace both with owner-supplied photos. Do not use a generated picture of the building.
 3. **Owner’s name.** Do not publish one. LinkedIn and farmranch.org name Mark Mickelson; that name is not on the Facebook page and is not confirmed for this site. It is not in the HTML.
 4. **Other pet brands.** Do not add Diamond, American Natural Premium, Nutri Source, or Canidae unless they are confirmed. Those names are only in 2014 directory copy. Fromm is the confirmed line.
 5. **Calf pellets and milk replacers.** Named in 2014 copy, not listed here. Calf starters are on the page, following the mockup. Confirm they are still current.

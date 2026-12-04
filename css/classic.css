@@ -260,14 +260,8 @@ a:hover {
   font-size: 1.05rem;
 }
 
-.hero-note {
-  margin: 0.55rem 0 0;
-  color: var(--muted);
-  font-size: 0.82rem;
-}
-
 .carry {
-  padding: 1.15rem 0 0.5rem;
+  padding: 1.15rem 0 2rem;
 }
 
 .carry h2,
@@ -323,12 +317,6 @@ a:hover {
   font-weight: 650;
 }
 
-.closing {
-  padding: 1.1rem 0 1.75rem;
-  color: var(--muted);
-  max-width: 40rem;
-}
-
 .page-intro {
   padding: 1.25rem 0 0.35rem;
 }
@@ -372,6 +360,32 @@ a:hover {
   margin: 0;
 }
 
+address {
+  font-style: normal;
+  margin: 0 0 0.35rem;
+  line-height: 1.55;
+}
+
+.directions {
+  margin: 1rem 0 0;
+}
+
+.directions a {
+  font-weight: 650;
+}
+
+.mill-photo {
+  margin: 0 0 1.15rem;
+}
+
+.mill-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+
 .filters {
   border: 1px solid var(--line);
   background: var(--sheet);
@@ -386,13 +400,31 @@ a:hover {
   align-items: flex-end;
 }
 
+.filter-field {
+  flex: 1 1 12rem;
+  min-width: min(100%, 12rem);
+}
+
+.filter-search {
+  flex: 1 1 16rem;
+}
+
 .filter-field label {
   display: block;
   margin-bottom: 0.25rem;
   font-size: 0.92rem;
 }
 
+.filter-hint {
+  display: block;
+  margin-top: 0.12rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 400;
+}
+
 select,
+.filter-search input,
 .filter-clear {
   font: inherit;
   color: var(--ink);
@@ -400,12 +432,20 @@ select,
   border-radius: 0;
 }
 
-select {
+select,
+.filter-search input {
   display: block;
-  width: min(18rem, 100%);
+  width: 100%;
+  max-width: 18rem;
   padding: 0.35rem 0.5rem;
   background: #fff;
   border: 1px solid #7d7468;
+}
+
+.filter-search input {
+  max-width: 22rem;
+  -webkit-appearance: none;
+  appearance: none;
 }
 
 .filter-clear {
@@ -512,26 +552,10 @@ select {
   color: var(--muted);
 }
 
-.sample-flag {
-  margin: 0;
-  font-size: 0.75rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--red);
-}
-
 .price {
   margin: 0.45rem 0 0;
   padding-top: 0.45rem;
   border-top: 1px solid var(--line);
-  font-weight: 650;
-}
-
-.sample-note {
-  margin: 0.75rem 0 0;
-  padding: 0.75rem 0.9rem;
-  border: 2px solid var(--red);
-  background: #fff;
   font-weight: 650;
 }
 
@@ -547,6 +571,11 @@ select {
   font-family: var(--serif);
   font-size: 1.15rem;
   margin-bottom: 0.2rem;
+}
+
+.footer-contact a {
+  display: inline-block;
+  padding: 0.1rem 0;
 }
 
 .footer-nav {
@@ -582,6 +611,18 @@ select {
   .categories,
   .grid {
     grid-template-columns: 1fr;
+  }
+
+  .filter-field,
+  .filter-search {
+    flex-basis: 100%;
+  }
+
+  select,
+  .filter-search input,
+  .filter-clear {
+    max-width: none;
+    width: 100%;
   }
 
   .facts div {

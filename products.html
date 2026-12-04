@@ -5,7 +5,7 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>What we carry | Mickelson Feed Company</title>
-  <meta name="description" content="Sample products and prices for Mickelson Feed Company. Call the store for current availability and pricing.">
+  <meta name="description" content="Livestock feed, poultry feed, pet food, and farm supplies from Mickelson Feed Company in Fall River, Wisconsin.">
   <meta name="theme-color" content="#8b1518">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/LibreBaskerville.ttf" as="font" type="font/ttf" crossorigin>
@@ -34,31 +34,45 @@
     <div class="page-intro">
       <div class="wrap">
         <h1>What we carry</h1>
-        <p class="lede sample-note">Sample products and prices for preview only. Call the store for current availability and pricing.</p>
+        <p class="lede">Livestock feed, poultry feed, pet food, and farm supplies.</p>
       </div>
     </div>
 
     <div class="page">
       <div class="wrap">
-        <div class="filters" role="group" aria-label="Filter items">
+        <form class="filters" id="product-filters" role="search" aria-label="Search and filter products" autocomplete="off">
           <div class="filters-row">
+            <div class="filter-field filter-search">
+              <label for="filter-search">
+                Search
+                <span id="filter-search-hint" class="filter-hint">Name, brand, feed type, or animal</span>
+              </label>
+              <input id="filter-search" type="search" name="q" autocomplete="off" autocapitalize="off" spellcheck="false">
+            </div>
             <div class="filter-field">
               <label for="filter-animal">Animal type</label>
               <select id="filter-animal" autocomplete="off">
                 <option value="">All</option>
-                <option value="dairy">Dairy cattle</option>
-                <option value="beef">Beef cattle</option>
-                <option value="calves">Calves</option>
-                <option value="horse">Horses</option>
-                <option value="chicken">Chickens</option>
-                <option value="goat">Goats</option>
-                <option value="sheep">Sheep</option>
-                <option value="pig">Pigs</option>
-                <option value="llama">Llamas</option>
-                <option value="wild-bird">Wild birds</option>
-                <option value="dog">Dogs</option>
-                <option value="cat">Cats</option>
-                <option value="deer">Deer</option>
+                <optgroup label="Category">
+                  <option value="livestock">Livestock</option>
+                  <option value="poultry">Poultry</option>
+                  <option value="pet">Pet food</option>
+                </optgroup>
+                <optgroup label="Animal">
+                  <option value="dairy">Dairy cattle</option>
+                  <option value="beef">Beef cattle</option>
+                  <option value="calves">Calves</option>
+                  <option value="horse">Horses</option>
+                  <option value="chicken">Chickens</option>
+                  <option value="goat">Goats</option>
+                  <option value="sheep">Sheep</option>
+                  <option value="pig">Pigs</option>
+                  <option value="llama">Llamas</option>
+                  <option value="wild-bird">Wild birds</option>
+                  <option value="dog">Dogs</option>
+                  <option value="cat">Cats</option>
+                  <option value="deer">Deer</option>
+                </optgroup>
               </select>
             </div>
             <div class="filter-field">
@@ -74,13 +88,15 @@
                 <option value="farm-supplies">Fertilizer and farm supplies</option>
               </select>
             </div>
-            <button type="button" class="filter-clear" id="filter-clear">Clear filters</button>
+            <button type="button" class="filter-clear" id="filter-clear">Clear</button>
           </div>
-        </div>
+        </form>
 
-        <p id="filter-count" class="filter-count" aria-live="polite"></p>
-        <p id="filter-empty" class="filter-empty" hidden>No items match those filters.</p>
-        <div id="catalog"></div>
+        <div id="filter-status" class="filter-status" aria-live="polite" aria-atomic="true">
+          <p id="filter-count" class="filter-count"></p>
+          <p id="filter-empty" class="filter-empty" hidden>No items match.</p>
+        </div>
+        <div id="catalog" class="grid"></div>
         <noscript>
           <p>The item list is in data/products.js and needs JavaScript to display.</p>
         </noscript>
@@ -92,7 +108,8 @@
     <div class="wrap">
       <p class="footer-name">Mickelson Feed Company</p>
       <p>Fall River, Wisconsin</p>
-      <p>Location, phone, and hours are placeholders. Nothing is listed here yet.</p>
+      <p>107 S Main St, Fall River, WI 53932</p>
+      <p class="footer-contact"><a href="tel:+19204843414">(920) 484-3414</a> <span aria-hidden="true">·</span> <a href="mailto:mickelsonfeed@gmail.com">mickelsonfeed@gmail.com</a></p>
       <nav class="footer-nav" aria-label="Footer">
         <ul>
           <li><a href="index.html">Home</a></li>
